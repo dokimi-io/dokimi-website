@@ -37,16 +37,65 @@ created cleaned up afterwards.
 | An end-to-end acceptance run | <span class="dk-status dk-status--works">done</span> |
 | Shell completion for bash, zsh and fish | <span class="dk-status dk-status--works">done</span> |
 
-## After the first release
+## Milestone-02: whole-cluster test matrices
 
 <span class="dk-status dk-status--planned">planned</span>
 
-These milestones are planned, not scheduled. Their order can change as the first release teaches
-us more.
+From one pair of nodes to a test across a whole cluster. You write a test once, *all-to-all*,
+and dokimi works out every pair of nodes. Pairs run one after another by default, or in parallel
+as an option. Test definitions get a versioned schema. One-to-many matrices, topology labels such as
+zones, and criteria for part of a matrix come after this milestone.
 
-**Milestone-02: whole-cluster test matrices.** From one pair of nodes to tests across a
-cluster: all-to-all and one-to-many matrices, selecting nodes by label or topology, running pairs
-in parallel where it is safe, and a versioned YAML schema.
+The work items, in the order they can start. Items in the same step can be built at the same
+time. "Needs" says what each one waits for, and the graph below shows the same.
+
+| Step | Work item | Needs |
+| --- | --- | --- |
+| 1 | [Versioned test definition schema in both formats](https://github.com/dokimi-io/dokimi/issues/94) | — |
+| 1 | [Configuration precedence and the effective configuration](https://github.com/dokimi-io/dokimi/issues/99) | — |
+| 1 | [Diagnostics: what a run found, added and left](https://github.com/dokimi-io/dokimi/issues/104) | — |
+| 2 | [Test-type parameters in the document, warm-up first](https://github.com/dokimi-io/dokimi/issues/95) | the schema |
+| 2 | [Matrix in the test definition](https://github.com/dokimi-io/dokimi/issues/96) | the schema |
+| 3 | [Node selection and matrix expansion](https://github.com/dokimi-io/dokimi/issues/97) | the matrix fields |
+| 3 | [Checking criteria before deploying](https://github.com/dokimi-io/dokimi/issues/105) | test-type parameters |
+| 4 | [Run many pairs and merge their results](https://github.com/dokimi-io/dokimi/issues/100) | the matrix expansion |
+| 4 | [The Job's deadline from the matrix](https://github.com/dokimi-io/dokimi/issues/101) | the matrix expansion |
+| 5 | [Inspect a matrix before deploying it](https://github.com/dokimi-io/dokimi/issues/98) | expansion, configuration, deadline |
+| 5 | [Parallel waves](https://github.com/dokimi-io/dokimi/issues/102) | running many pairs |
+| 5 | [`retry` and `optional`](https://github.com/dokimi-io/dokimi/issues/103) | the schema, running many pairs |
+| 6 | [Acceptance run: all-to-all](https://github.com/dokimi-io/dokimi/issues/106) | everything in steps 3 to 5, and the diagnostics |
+
+```mermaid
+flowchart LR
+    S94["Versioned schema"] --> S95["Test-type parameters"]
+    S94 --> S96["Matrix fields"]
+    S94 --> S103["retry and optional"]
+    S96 --> S97["Matrix expansion"]
+    S95 --> S105["Check criteria<br/>before deploying"]
+    S97 --> S100["Run many pairs"]
+    S97 --> S101["Deadline"]
+    S97 --> S98["Inspect a matrix"]
+    S99["Configuration<br/>precedence"] --> S98
+    S101 --> S98
+    S100 --> S102["Parallel waves"]
+    S100 --> S103
+    S98 --> S106["Acceptance run:<br/>all-to-all"]
+    S101 --> S106
+    S102 --> S106
+    S103 --> S106
+    S104["Diagnostics"] --> S106
+    S105 --> S106
+```
+
+The longest chain runs from the schema through the matrix fields, the expansion and running many
+pairs to the acceptance run. The configuration and the diagnostics can be built alongside it.
+
+## After Milestone-02
+
+<span class="dk-status dk-status--planned">planned</span>
+
+These milestones are planned, not scheduled. Their order can change as each release teaches
+us more.
 
 **Milestone-03: more test types.** `iperf3` and IRTT next to `iperf2`, including latency, without
 test-type-specific code in the core.
