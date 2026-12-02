@@ -49,7 +49,7 @@ code. At the end it extracts the run's reports, as [`attach`](#attach) describes
 | `--cluster <name>` | the name the run's results are labelled with, instead of `DOKIMI_CLUSTER`; `preflight` takes it too. Required, one or the other: see [the cluster's name](installation.md#the-clusters-name) |
 | `--image <component>=<reference>` | choose an image for this run. Repeatable. The components are `orchestrator`, `iperf2`, `prometheus` and `node-exporter` |
 | `--orchestrator-image` | the earlier name of `--image orchestrator=` |
-| `--service-account` | run the Job as a specific service account |
+| `--service-account` | the service account the Job runs as, instead of `DOKIMI_SERVICE_ACCOUNT` or `dokimi`, the default. See [once per cluster](installation.md#once-per-cluster-deployrbacyaml) |
 | `--retain` | when the run keeps its test pods and record for you to look at: `on-failure`, the default, `always` or `never`. See [What a run keeps](../concepts/runs.md#what-a-run-keeps) |
 | `--kubeconfig`, `--context` | pick cluster credentials |
 
@@ -68,8 +68,8 @@ Planned matrix (1 test, sequential; nodes not checked)
 dry run: nothing was created.
 ```
 
-Before the manifests, it prints the run id, the namespace, the cluster's name, the images, each
-with where its reference came from, and the Job's `Deadline`: how long the cluster lets the run take before it
+Before the manifests, it prints the run id, the namespace, the cluster's name, the service account
+and the images, each with where it came from, and the Job's `Deadline`: how long the cluster lets the run take before it
 stops it.
 
 The manifests go to **stdout**, and everything meant for a person goes to **stderr**, so the
@@ -97,7 +97,7 @@ cluster; resume with: dokimi attach 20260924-200229-ca532a
 ## `preflight`
 
 ```console
-$ dokimi preflight test.yaml --service-account dokimi
+$ dokimi preflight test.yaml
 ```
 
 Checks that the cluster can run the definition's test, and runs no test. It submits the same
