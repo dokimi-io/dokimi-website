@@ -88,7 +88,7 @@ examples/worker-01-to-worker-02-udp.yaml is valid.
 `validate` contacts nothing, so it works before you have a cluster.
 
 Tab completion for bash, zsh and fish comes with the CLI: `dokimi completion <shell>` prints the
-script. [Using the CLI](using-the-cli.md#completion) says how to load it.
+script. It completes commands, flags, files, kubeconfig contexts and the run ids in your cluster. [Using the CLI](using-the-cli.md#completion) says how to load it.
 
 ## Cluster credentials
 
