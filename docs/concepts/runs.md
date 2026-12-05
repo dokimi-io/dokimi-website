@@ -158,6 +158,7 @@ with the category `exporter_parse`.
 | `outcome`, `error_category`, `error_detail` | `pass`, `fail` or `error`, and for an error why |
 | `measurement_source`, `measurement_direction`, `history_captured` | Where the values come from, and whether Prometheus came to hold them |
 | `jitter_seconds`, `packet_loss_percent`, `test_duration_seconds`, `throughput_bits_per_second`, `transferred_bytes` | Every result metric, in base units, empty where the test has none |
+| `labels`, `annotations` | The definition's [labels and annotations](test-definitions.md#labels-and-annotations): an object in JSONL, its JSON text in CSV, `{}` where it has none |
 
 **`assertions.csv` and `assertions.jsonl`**, one record per criterion and pair, passing or not:
 
@@ -175,6 +176,7 @@ with the category `exporter_parse`.
 | Field | What it holds |
 | --- | --- |
 | `schema`, `run_id`, `cluster`, `namespace`, `started_at`, `ended_at`, `preflight_only` | The run |
+| `labels`, `annotations` | The definition's [labels and annotations](test-definitions.md#labels-and-annotations) |
 | `outcome`, `exit_code` | What it came to; both `null` for a run that stopped on an error, and `stopped` says which |
 | `tests` | How many tests were planned, and how many passed, failed and errored |
 | `retained` | Why the run kept its evidence, or `null` |
