@@ -44,7 +44,8 @@ created cleaned up afterwards.
 From one pair of nodes to a test across a whole cluster. You write a test once, *all-to-all*,
 and dokimi works out every pair of nodes. Pairs run one after another by default, or in parallel
 as an option. Test definitions get a versioned schema. One-to-many matrices, topology labels such as
-zones, and criteria for part of a matrix come after this milestone.
+zones, and [criteria for part of a matrix](https://github.com/dokimi-io/dokimi/issues/111) come
+after this milestone.
 
 The work items, in the order they can start. Items in the same step can be built at the same
 time. "Needs" says what each one waits for, and the graph below shows the same.
@@ -64,6 +65,8 @@ time. "Needs" says what each one waits for, and the graph below shows the same.
 | 5 | [Parallel waves](https://github.com/dokimi-io/dokimi/issues/102) | running many pairs |
 | 5 | [`retry` and `optional`](https://github.com/dokimi-io/dokimi/issues/103) | the schema, running many pairs |
 | 6 | [Acceptance run: all-to-all](https://github.com/dokimi-io/dokimi/issues/106) | everything in steps 3 to 5, and the diagnostics |
+
+Plus smaller fixes and improvements: see [the milestone](https://github.com/dokimi-io/dokimi/milestone/2).
 
 ```mermaid
 flowchart LR
@@ -87,8 +90,8 @@ flowchart LR
     S105 --> S106
 ```
 
-The longest chain runs from the schema through the matrix fields, the expansion and running many
-pairs to the acceptance run. The configuration and the diagnostics can be built alongside it.
+One of the longest chains runs from the schema through the matrix fields, the expansion and
+running many pairs to the acceptance run. The configuration and the diagnostics can be built alongside it.
 
 ## After Milestone-02
 
