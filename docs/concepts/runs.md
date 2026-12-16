@@ -22,8 +22,8 @@ A submission creates three objects, in this order:
 | `run-<id>` (Job) | the run itself |
 
 They live in the test type's namespace, `dokimi-iperf2`, which every run of that type shares. A
-run never creates it: `deploy/rbac.yaml` does, once, so submitting needs permissions only inside
-that namespace.
+run never creates it: `deploy/rbac.yaml` does, once, applied by the first `submit` or by an
+administrator, so after that submitting needs permissions only inside that namespace.
 
 The definition travels with the run in a ConfigMap instead of being read from your disk. That is
 what makes the Job self-contained, and why `attach` needs nothing local.

@@ -63,13 +63,7 @@ missing. Without a cluster name, it refuses too.
 `dokimi image` shows every image a run would use. The Prometheus and node-exporter images are
 pulled from `quay.io`, so the cluster needs to reach it.
 
-## 3. Create the namespaces and grant the run what it needs
-
-```console
-$ kubectl apply -f deploy/rbac.yaml
-```
-
-## 4. Point the example at your nodes
+## 3. Point the example at your nodes
 
 The example names `worker-01` and `worker-02`, which this cluster does not have. List the nodes it
 does have, and point a copy of the example at two of them:
@@ -83,15 +77,23 @@ $ sed -e 's/worker-01/dokimi-worker/' -e 's/worker-02/dokimi-worker2/' \
     examples/worker-01-to-worker-02-udp.yaml > kind-pair.yaml
 ```
 
-## 5. Check the plan, then submit
+## 4. Check the plan, then submit
 
 ```console
 $ uv run dokimi submit kind-pair.yaml --dry-run --kubeconfig .test-env/kubeconfig > /dev/null
-$ uv run dokimi submit kind-pair.yaml --service-account dokimi
+$ uv run dokimi submit kind-pair.yaml
 ```
 
 The first command resolves both nodes read-only and prints the plan. It creates nothing. The
-second submits the run and streams its log. In it you see the run:
+second submits the run and streams its log.
+
+Before that, it installs what dokimi needs in the cluster, once: the `dokimi-iperf2` namespace
+for runs, the `dokimi` namespace for the run-start lock, and the `dokimi` service account the run
+runs as, with its grants. That is `deploy/rbac.yaml`, and `submit` lists what it created. It can,
+because this cluster's kubeconfig is an administrator's; on a cluster where yours isn't,
+[an administrator applies the file once](installation.md#once-per-cluster-deployrbacyaml).
+
+In the log you see the run:
 
 - claim the cluster, start its Prometheus and a node-exporter, and check that the Prometheus
   answers. It prints the `dokimi prometheus` command that reaches the Prometheus from your
@@ -119,16 +121,16 @@ reach.
 A run that didn't pass keeps its test pods, with their logs and events, for you to look at, and
 prints the command that removes them: `uv run dokimi cleanup <run-id>`.
 
-To check the cluster without running a test, `uv run dokimi preflight kind-pair.yaml
---service-account dokimi` runs only the checks, and exits `0` if the cluster is ready.
+To check the cluster without running a test, `uv run dokimi preflight kind-pair.yaml` runs only
+the checks, and exits `0` if the cluster is ready.
 
 The Prometheus is kept after the run, passed or not. `uv run dokimi prometheus <run-id>` opens
 it on a local port, and `dokimi cleanup <run-id> --prometheus` removes it.
 [Using the CLI](using-the-cli.md#cleaning-up) has the details.
 
 Worth trying once, to see the errors a first run can hit: point the definition at
-`dokimi-control-plane` (it is tainted), `kubectl cordon` a worker, or leave off
-`--service-account`. Each fails with a message that names its fix.
+`dokimi-control-plane` (it is tainted), `kubectl cordon` a worker, or name a service account
+that doesn't exist with `--service-account`. Each fails with a message that names its fix.
 
 !!! warning "What this cluster can and cannot tell you"
 
@@ -137,7 +139,7 @@ Worth trying once, to see the errors a first run can hit: point the definition a
     the right place to check that dokimi **orchestrates** a run correctly. It says **nothing**
     about the network performance of real hardware.
 
-## 6. Tear it down
+## 5. Tear it down
 
 ```console
 $ test-env/test-env.sh down
