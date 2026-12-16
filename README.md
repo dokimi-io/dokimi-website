@@ -67,7 +67,7 @@ used. Two requests do leave the site, both from the visitor's browser:
 - **The repository link in the header** fetches the star and fork counts from the GitHub API, on
   every page.
 - **A page with a Mermaid diagram** loads Mermaid from `unpkg.com`, because the theme fetches it
-  from there when no copy of its own is loaded. Today that is only "How it works".
+  from there when no copy of its own is loaded. Today those are "How it works" and "Roadmap".
 
 ## License
 
