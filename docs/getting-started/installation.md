@@ -9,7 +9,7 @@ Job, and you never install that: the CLI submits it.
 | --- | --- |
 | Python | **3.14 or newer**. `uv` fetches it if your system has none |
 | `uv` | **0.12.18 or newer**. This is enforced, because 0.12.18 fixes a path-traversal weakness during wheel installation |
-| Kubernetes | **1.35 or newer**, with credentials that can create Jobs and ConfigMaps in the run's namespace, and, once, `deploy/rbac.yaml`, which creates that namespace, the `dokimi` lock namespace and the run's service account. The first `submit` applies it if your credentials may; otherwise an administrator does |
+| Kubernetes | **1.35 or newer**, with credentials that can create Jobs and ConfigMaps in the run's namespace, and, once, `deploy/rbac.yaml`, which creates that namespace, the `dokimi` lock namespace and the run's service account. The first `submit` or `preflight` applies it if your credentials may; otherwise an administrator does |
 | A container registry | only if your cluster cannot reach `ghcr.io`, or `quay.io` for Prometheus and node-exporter |
 
 Robot Framework is **not** required on your machine. It runs inside the cluster.
@@ -104,8 +104,8 @@ cluster it tests.
 ## Once per cluster: `deploy/rbac.yaml`
 
 A run never creates a namespace, so once this is in place, submitting needs permissions only
-inside the run's namespace. The Job a run submits authenticates as its own service account, not as you, and three
-of the things it does are cluster-wide:
+inside the run's namespace. The Job a run submits authenticates as its own service account, not
+as you, and three of the things it does are cluster-wide:
 
 - it reads the cluster's **nodes**, to plan;
 - it **lists ConfigMaps in every namespace**, to check that no other run is active, and takes a
@@ -124,12 +124,13 @@ read-only.
 the run-start lock, a `dokimi` service account, and the grants it needs, each commented with the
 phase that needs it.
 
-**The first `submit` applies it for you.** Before each run, dokimi checks that the run's service
-account exists. When the `dokimi` account is missing from `dokimi-iperf2`, dokimi applies the
-file with your credentials, creates only what is missing, changes nothing that is there, and
-lists what it created. That takes the right to create namespaces and RBAC objects. If your
-credentials don't have it, `submit` stops before creating anything of the run, exits `4`, and
-names the file. An administrator then applies it once:
+**The first `submit` or `preflight` applies it for you.** Before each run, dokimi checks that
+the run's service account exists. When the `dokimi` account is missing from `dokimi-iperf2`,
+dokimi applies the file with your credentials, creates only what is missing, changes nothing
+that is there, and lists what it created. That takes the right to create namespaces and RBAC
+objects. If your credentials don't have it, dokimi stops before creating anything of the run,
+exits `4` (`cluster not ready (installation)`), and names the file. An administrator then
+applies it once:
 
 ```console
 $ kubectl apply -f https://raw.githubusercontent.com/dokimi-io/dokimi/v0.1.0/deploy/rbac.yaml
@@ -138,9 +139,10 @@ $ kubectl apply -f https://raw.githubusercontent.com/dokimi-io/dokimi/v0.1.0/dep
 Runs use the `dokimi` account with no flag. To run as another account, set
 `DOKIMI_SERVICE_ACCOUNT` for an installation, or pass `--service-account` for one run. That
 account must already exist in the run's namespace, with the same grants: dokimi only ever
-installs `dokimi`, and refuses a missing account of your own before creating anything. `submit`
-also needs `get` on ServiceAccounts in the run's namespace, to check; without it, it warns and
-submits anyway.
+installs `dokimi`, and only into `dokimi-iperf2`, so a run in another namespace needs the account
+there already. A missing account is refused before anything is created. `submit` and `preflight`
+also need `get` on ServiceAccounts in the run's namespace, to check; without it, they warn and
+submit anyway.
 
 Inside `dokimi-iperf2`, the grants let the Job:
 
