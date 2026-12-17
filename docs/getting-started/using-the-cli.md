@@ -242,9 +242,25 @@ $ dokimi completion fish | source
 Prints a script that makes your shell complete `dokimi`: its commands, every flag, the values a
 flag accepts from a fixed set (`--retain`, `--to`, the shells), the components `--image` takes,
 and files: definitions from `.yaml`, `.yml` and `.robot` files, `--kubeconfig` from files, and
-`--results-directory` from directories. Nothing that only the cluster knows is completed, such as
-run ids or namespaces. The script is generated from the CLI itself, so it matches the version
-that printed it, and it runs in your shell alone: no Python starts when you press tab.
+`--results-directory` from directories.
+
+Some values are completed from what dokimi or your machine already knows:
+
+| Value | What is offered |
+| --- | --- |
+| The run id of `attach`, `prometheus` and `cleanup` | The runs that command can act on, newest first: for `attach`, the runs whose Job is still there; for `prometheus`, the runs that kept their Prometheus; for `cleanup`, every run that left something. `prometheus` and `cleanup` also offer the runs whose reports are under `./results` |
+| `--context` | The contexts in your kubeconfig, or in the one `--kubeconfig` names, from `kubectl config get-contexts`. Nothing if `kubectl` isn't installed |
+| `--cluster` | The name in `$DOKIMI_CLUSTER`, and the clusters the runs under `./results` ran on |
+| `--namespace`, `--service-account`, `--older-than` | The defaults, `dokimi-iperf2` and `dokimi`, and the ages `1h`, `24h` and `168h`. Any other value works as well |
+
+Nothing is offered for a value only you know, such as `--run-id` or `--port`.
+
+The script is generated from the CLI itself, so it matches the version that printed it. It runs
+in your shell alone, with one exception: for a run id, it asks `dokimi`, which lists the run's
+objects in the cluster and namespace the command line names so far (`--kubeconfig`, `--context`,
+`--namespace`), with your own credentials. It only reads. If the cluster doesn't answer within a
+second, or you may not list there, you get the runs under `./results`, or nothing, and never an
+error.
 
 The lines above load it into the current shell. To have it in every new shell, load it at
 start-up or save it once:
