@@ -155,7 +155,7 @@ letters, digits, single spaces and `-_.:/()+,=?&@!*;'"<>[]~%`, starting with a l
 A YAML file may hold several definitions, one per document, separated by `---`. `dokimi validate`
 checks them all and `dokimi convert` converts them all, and a problem in one names the document
 and the line it starts on. A run runs one definition, so `submit` and `preflight` refuse a file
-with several. A Robot suite holds one.
+with several, with exit code `3`: give the one to run a file of its own. A Robot suite holds one.
 
 ## Monitoring modes
 

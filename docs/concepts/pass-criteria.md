@@ -25,14 +25,15 @@ Every criterion is the same record, whichever format you write it in:
 | `threshold` | the number you wrote |
 | `unit` | the unit you wrote it in, always written out |
 
-In YAML, those are the fields:
+In YAML, those are the fields of each entry under `spec.validation`:
 
 ```yaml
-validation:
-  - metric: throughput
-    comparison: atLeast
-    threshold: 950
-    unit: megabits per second
+spec:
+  validation:
+    - metric: throughput
+      comparison: atLeast
+      threshold: 950
+      unit: megabits per second
 ```
 
 In Robot, the keyword follows one pattern:

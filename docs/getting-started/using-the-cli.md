@@ -16,8 +16,8 @@ $ dokimi completion zsh              # print the tab-completion script for your 
 ## `validate`
 
 Parses the definition and reports what it says, for every definition in the file. It contacts
-nothing, so it works without a cluster or credentials. The summary shows the **parsed** values: `1G` coming back as `1G` confirms
-that a decimal prefix was read as intended.
+nothing, so it works without a cluster or credentials. The summary shows the **parsed** values:
+`1G` coming back as `1G` confirms that a decimal prefix was read as intended.
 
 A malformed definition exits `3`. [Test definitions](../concepts/test-definitions.md) describes
 what is accepted.
@@ -38,8 +38,9 @@ Both print the [current version](../concepts/test-definitions.md#versions) of th
 `--to yaml` on a definition written for dokimi 0.1 prints it in the current one. A file with
 [several definitions](../concepts/test-definitions.md#several-definitions-in-one-file) converts
 to YAML with as many documents. A suite holds one, so for `--to robot` give
-`--output-directory`, which writes a file for each instead of printing them, `tests-1.robot`,
-`tests-2.robot`, and never writes over a file that is there.
+`--output-directory`, which writes a file for each instead of printing them, named after the
+definition's file and numbered: `tests-1.robot`, `tests-2.robot`. It never writes over a file
+that is there.
 
 ## `submit`
 
@@ -165,7 +166,7 @@ results/20260924-200229-ca532a/
   pairs/         one output.xml per pair
 ```
 
-The directory is the definition's `results.directory`, `./results` by default, which `attach`
+The directory is the definition's `spec.results.directory`, `./results` by default, which `attach`
 reads from the definition the run was submitted with. A relative directory is relative to
 wherever you run the command. `--results-directory <dir>` puts the reports somewhere else.
 

@@ -54,7 +54,7 @@ test-type-specific code in the core.
 **Milestone-04: results that last.** An optional external result database, repeated runs and
 aggregation, historical baselines, and regression detection.
 
-**Milestone-05: stable interfaces.** The interfaces move from `v1alpha1` to `v1`, with explicit
+**Milestone-05: stable interfaces.** The interfaces move from their alpha versions to `v1`, with explicit
 compatibility guarantees and migration rules, ahead of a Kubernetes Operator.
 
 **Milestone-06: multi-cluster.** Tests between clusters: discovery, connectivity, security and
