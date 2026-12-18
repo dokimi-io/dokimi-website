@@ -148,7 +148,9 @@ metrics.
 Their keys are Kubernetes' qualified names, such as `team` or `example.com/ticket`, and a label's
 value is what Kubernetes allows: empty, or at most 63 letters, digits, `-`, `_` and `.`. An
 annotation's value is free text, limited to what the suite that runs can carry as written:
-letters, digits, single spaces and `-_.:/()+,=?&@!*;'"<>[]~%`, starting with a letter or digit.
+letters, digits, single spaces and `-_.:/()+,=?&@!*;'"<>[]~%#|`, starting with a letter or digit.
+In YAML, quote a value with a space before a `#`, such as `'see #12'`: unquoted, YAML reads the
+rest as a comment.
 
 ## Several definitions in one file
 
@@ -190,6 +192,11 @@ dokimi: 2 problems:
   - spec.test is missing required field(s) 'duration'
   - unknown field(s) in spec.test: 'duraton'. Accepted fields are: 'duration', 'protocol', 'targetBandwidth', 'type'
 ```
+
+dokimi reads a YAML file as YAML 1.2 does, as an editor's YAML language server does too. Only
+`true` and `false` are booleans, so `on`, `off`, `yes` and `no` stay text, and `1:30` stays text
+rather than becoming a number. A key must be text: one that isn't, such as `123`, is refused with
+its line, and quoting it, as `'123'`, makes it text.
 
 In a Robot suite it is the line:
 
